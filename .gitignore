@@ -1,0 +1,9 @@
+datasets/
+models/**/*.keras
+models/**/*.h5
+models/**/*.cbm
+models/**/*.pkl
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.pyc
