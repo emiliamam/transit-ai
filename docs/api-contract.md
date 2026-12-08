@@ -38,7 +38,7 @@
 | 409 | `conflict` | Например, логин уже занят |
 | 413 | `file_too_large` | Превышен размер файла |
 | 415 | `unsupported_file_type` | Неподдерживаемый тип файла |
-| 422 | `validation_error` | Ошибка валидации полей, в `details` указаны поля |
+| 422 | `validation_error` | Ошибка валидации полей: `details.fields = [{"loc": "body.username", "message": "...", "type": "string_too_short"}]` |
 | 502 | `llm_unavailable` | Не ответили ни основная, ни запасная LLM |
 | 500 | `internal_error` | Прочие ошибки |
 
