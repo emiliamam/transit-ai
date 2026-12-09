@@ -65,7 +65,7 @@ export function IncidentFeaturesForm({ value, onChange, errors = {}, sources, di
   const bools = (list: [FeatureKey, string][]) =>
     list.map(([k, t]) => (
       <Group key={k} justify="space-between" wrap="nowrap" gap="xs">
-        <Text size="sm">
+        <Text size="sm" component="div">
           {t}
           {src(k)}
         </Text>
@@ -120,7 +120,7 @@ export function IncidentFeaturesForm({ value, onChange, errors = {}, sources, di
         </SimpleGrid>
         <Group justify="space-between" mt="xs" wrap="nowrap">
           <Tooltip label="Если не указано — вычисляется по времени и координатам">
-            <Text size="sm">
+            <Text size="sm" component="div">
               Светлое время суток
               {src('is_daylight')}
             </Text>
