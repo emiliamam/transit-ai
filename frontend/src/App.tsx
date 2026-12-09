@@ -4,7 +4,12 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext';
 import { Layout } from './components/Layout';
 import { ChatPage } from './pages/ChatPage';
+import { AdminPage } from './pages/AdminPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
+import { KbPage } from './pages/KbPage';
 import { LoginPage } from './pages/LoginPage';
+import { ModelPage } from './pages/ModelPage';
+import { ModelsPage } from './pages/ModelsPage';
 
 function RequireAuth({ children, admin }: { children: ReactNode; admin?: boolean }) {
   const { user, loading } = useAuth();
@@ -34,14 +39,15 @@ export default function App() {
       >
         <Route path="/chat/:chatId?" element={<ChatPage />} />
         <Route path="/incident/*" element={<Todo name="Анализ инцидента" />} />
-        <Route path="/models/*" element={<Todo name="ML-модели" />} />
-        <Route path="/kb" element={<Todo name="База знаний" />} />
-        <Route path="/analytics" element={<Todo name="Аналитика" />} />
+        <Route path="/models" element={<ModelsPage />} />
+        <Route path="/models/:modelId" element={<ModelPage />} />
+        <Route path="/kb" element={<KbPage />} />
+        <Route path="/analytics" element={<AnalyticsPage />} />
         <Route
           path="/admin"
           element={
             <RequireAuth admin>
-              <Todo name="Администрирование" />
+              <AdminPage />
             </RequireAuth>
           }
         />

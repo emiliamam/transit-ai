@@ -21,7 +21,16 @@ export const MODELS: ModelInfo[] = [
     status: 'ready',
     algorithm: 'CatBoostClassifier',
     dataset: 'US Accidents (March 2023), Kaggle',
-    metrics: { accuracy: 0.849, f1_macro: 0.537 },
+    metrics: {
+      accuracy: 0.849,
+      f1_macro: 0.537,
+      per_class: {
+        '1': { precision: 0.7, recall: 0.46, f1: 0.55 },
+        '2': { precision: 0.88, recall: 0.95, f1: 0.91 },
+        '3': { precision: 0.68, recall: 0.51, f1: 0.58 },
+        '4': { precision: 0.44, recall: 0.05, f1: 0.09 },
+      },
+    },
     classes: [
       { id: '1', name: 'Минимальное влияние на движение' },
       { id: '2', name: 'Умеренное влияние на движение' },
@@ -41,7 +50,15 @@ export const MODELS: ModelInfo[] = [
     status: 'ready',
     algorithm: 'TF-IDF + SGDClassifier',
     dataset: 'Tweets with Traffic-Related Labels, Mendeley Data',
-    metrics: { accuracy: 0.977, f1_macro: 0.9712 },
+    metrics: {
+      accuracy: 0.977,
+      f1_macro: 0.9712,
+      per_class: {
+        NT: { precision: 0.98, recall: 0.99, f1: 0.99 },
+        TI: { precision: 0.97, recall: 0.98, f1: 0.98 },
+        TCI: { precision: 0.96, recall: 0.94, f1: 0.95 },
+      },
+    },
     classes: [
       { id: 'NT', name: 'Не связано с дорогой' },
       { id: 'TI', name: 'Дорожный инцидент' },

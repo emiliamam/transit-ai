@@ -69,7 +69,7 @@ export function Layout() {
           </Group>
           <Group gap="md">
             <HealthBadge />
-            <Text size="sm">
+            <Text size="sm" component="div">
               {user?.full_name || user?.username}
               {user?.role === 'admin' && (
                 <Badge ml={6} size="xs" color="grape">
