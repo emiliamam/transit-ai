@@ -16,11 +16,11 @@ export const AGENT_TITLES: Record<AgentName, string> = {
   final: 'Итоговый ответ',
 };
 
-export const SOURCE_LABELS: Record<FeatureSource, { label: string; color: string }> = {
-  form: { label: 'форма', color: 'gray' },
-  text: { label: 'из текста (LLM)', color: 'violet' },
-  computed: { label: 'вычислено', color: 'cyan' },
-  external: { label: 'Open-Meteo', color: 'teal' },
+export const SOURCE_LABELS: Record<FeatureSource, { label: string; color: string; hint: string }> = {
+  form: { label: 'форма', color: 'gray', hint: 'Введено диспетчером в форме' },
+  text: { label: 'из текста', color: 'violet', hint: 'Извлечено LLM из описания' },
+  computed: { label: 'расчёт', color: 'cyan', hint: 'Вычислено backend (время запроса, светлое время суток)' },
+  external: { label: 'Open-Meteo', color: 'teal', hint: 'Погода из интернета по координатам и времени' },
 };
 
 export const SEVERITY_COLORS: Record<number, string> = { 1: 'green', 2: 'yellow', 3: 'orange', 4: 'red' };

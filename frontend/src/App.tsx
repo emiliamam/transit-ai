@@ -1,4 +1,4 @@
-import { Center, Loader, Text } from '@mantine/core';
+import { Center, Loader } from '@mantine/core';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext';
@@ -6,6 +6,7 @@ import { Layout } from './components/Layout';
 import { ChatPage } from './pages/ChatPage';
 import { AdminPage } from './pages/AdminPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { IncidentPage } from './pages/IncidentPage';
 import { KbPage } from './pages/KbPage';
 import { LoginPage } from './pages/LoginPage';
 import { ModelPage } from './pages/ModelPage';
@@ -24,7 +25,6 @@ function RequireAuth({ children, admin }: { children: ReactNode; admin?: boolean
   return <>{children}</>;
 }
 
-const Todo = ({ name }: { name: string }) => <Text c="dimmed">Раздел «{name}» в работе — см. PLAN.md</Text>;
 
 export default function App() {
   return (
@@ -38,7 +38,7 @@ export default function App() {
         }
       >
         <Route path="/chat/:chatId?" element={<ChatPage />} />
-        <Route path="/incident/*" element={<Todo name="Анализ инцидента" />} />
+        <Route path="/incident/:incidentId?" element={<IncidentPage />} />
         <Route path="/models" element={<ModelsPage />} />
         <Route path="/models/:modelId" element={<ModelPage />} />
         <Route path="/kb" element={<KbPage />} />

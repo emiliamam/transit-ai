@@ -17,7 +17,7 @@ import {
   Title,
   Tooltip,
 } from '@mantine/core';
-import { useDisclosure, useInterval } from '@mantine/hooks';
+import { useDisclosure } from '@mantine/hooks';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
 import {
@@ -35,6 +35,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { errorMessage } from '../api/client';
 import { api } from '../api/endpoints';
 import type { ChatDetail, FileRef, LlmChoice } from '../api/types';
+import { useElapsed } from '../hooks/useElapsed';
 import { useSpeechSynthesis } from '../hooks/useSpeech';
 import { ChatList } from './chat/ChatList';
 import { Composer } from './chat/Composer';
@@ -46,20 +47,6 @@ const EXAMPLES = [
   'Какая сейчас погода в Нью-Йорке и как она влияет на риск ДТП?',
   'Accident on I-95 northbound, two lanes blocked',
 ];
-
-function useElapsed(active: boolean) {
-  const [s, setS] = useState(0);
-  const iv = useInterval(() => setS((x) => x + 1), 1000);
-  useEffect(() => {
-    if (active) {
-      setS(0);
-      iv.start();
-    } else iv.stop();
-    return iv.stop;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
-  return s;
-}
 
 export function ChatPage() {
   const { chatId } = useParams();

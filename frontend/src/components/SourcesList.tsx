@@ -9,7 +9,7 @@ export function SourcesList({ sources }: { sources: Source[] }) {
       {sources.map((s, i) => (
         <Paper key={s.chunk_id} withBorder p="xs" radius="sm">
           <Group justify="space-between" wrap="nowrap" mb={4}>
-            <Group gap={6} wrap="nowrap">
+            <Group gap={6} wrap="nowrap" style={{ minWidth: 0 }}>
               <Badge size="sm" variant="light" circle>
                 {i + 1}
               </Badge>
@@ -18,12 +18,18 @@ export function SourcesList({ sources }: { sources: Source[] }) {
                 {s.document_title}
               </Text>
               {s.page != null && (
-                <Text size="xs" c="dimmed">
+                <Text size="xs" c="dimmed" style={{ whiteSpace: 'nowrap' }}>
                   стр. {s.page}
                 </Text>
               )}
             </Group>
-            <Badge size="sm" variant="outline" color={s.score > 0.75 ? 'teal' : s.score > 0.5 ? 'yellow' : 'gray'}>
+            <Badge
+              size="sm"
+              variant="outline"
+              color={s.score > 0.75 ? 'teal' : s.score > 0.5 ? 'yellow' : 'gray'}
+              style={{ flexShrink: 0 }}
+              title="Релевантность фрагмента (0–1)"
+            >
               {s.score.toFixed(2)}
             </Badge>
           </Group>
