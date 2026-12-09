@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext';
 import { Layout } from './components/Layout';
 import { ChatPage } from './pages/ChatPage';
+import { AdminPage } from './pages/AdminPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { KbPage } from './pages/KbPage';
 import { LoginPage } from './pages/LoginPage';
@@ -46,7 +47,7 @@ export default function App() {
           path="/admin"
           element={
             <RequireAuth admin>
-              <Todo name="Администрирование" />
+              <AdminPage />
             </RequireAuth>
           }
         />
