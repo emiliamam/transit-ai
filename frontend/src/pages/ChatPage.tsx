@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   Center,
+  Drawer,
   Group,
   Loader,
   Menu,
@@ -25,6 +26,7 @@ import {
   IconDeviceFloppy,
   IconDots,
   IconEraser,
+  IconMenu2,
   IconMessageChatbot,
   IconPencil,
   IconTrash,
@@ -55,6 +57,9 @@ export function ChatPage() {
   const viewport = useRef<HTMLDivElement>(null);
   const tts = useSpeechSynthesis();
   const [renameOpen, rename] = useDisclosure(false);
+  const [listOpen, list] = useDisclosure(false);
+  // на узком экране список диалогов в выдвижной панели — закрываем её при переходе
+  useEffect(() => list.close(), [chatId]); // eslint-disable-line react-hooks/exhaustive-deps
   const [newTitle, setNewTitle] = useState('');
   const [pending, setPending] = useState<{ text: string; attachments: number } | null>(null);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -212,6 +217,16 @@ export function ChatPage() {
       </Box>
 
       <Stack flex={1} gap="xs" style={{ minWidth: 0 }}>
+        <Button
+          hiddenFrom="md"
+          variant="light"
+          size="compact-sm"
+          leftSection={<IconMenu2 size={16} />}
+          onClick={list.open}
+          w="fit-content"
+        >
+          Диалоги
+        </Button>
         {header}
         {chat.isError && <Alert color="red">{errorMessage(chat.error)}</Alert>}
 
@@ -280,6 +295,12 @@ export function ChatPage() {
 
         <Composer busy={send.isPending} onSend={(content, attachments, llm) => send.mutate({ content, attachments, llm })} />
       </Stack>
+
+      <Drawer opened={listOpen} onClose={list.close} title="Диалоги" size={300} hiddenFrom="md">
+        <Box h="calc(100dvh - 90px)">
+          <ChatList activeId={chatId} onNew={() => create.mutate()} creating={create.isPending} />
+        </Box>
+      </Drawer>
 
       <Modal opened={renameOpen} onClose={rename.close} title="Переименовать диалог">
         <form

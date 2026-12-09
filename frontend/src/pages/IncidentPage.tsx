@@ -1,6 +1,8 @@
-import { Alert, Box, Group, Skeleton, Stack } from '@mantine/core';
+import { Alert, Box, Button, Drawer, Group, Skeleton, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconHistory } from '@tabler/icons-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { errorMessage, fieldErrors } from '../api/client';
 import { api } from '../api/endpoints';
@@ -17,6 +19,8 @@ export function IncidentPage() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [historyOpen, history] = useDisclosure(false);
+  useEffect(() => history.close(), [incidentId, parentId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const incident = useQuery({
     queryKey: ['incident', incidentId],
@@ -76,8 +80,23 @@ export function IncidentPage() {
         <IncidentHistory activeId={incidentId} />
       </Box>
       <Box flex={1} style={{ minWidth: 0 }}>
+        <Button
+          hiddenFrom="lg"
+          variant="light"
+          size="compact-sm"
+          leftSection={<IconHistory size={16} />}
+          onClick={history.open}
+          mb="sm"
+        >
+          История анализов
+        </Button>
         {main}
       </Box>
+      <Drawer opened={historyOpen} onClose={history.close} title="Анализы инцидентов" size={300} hiddenFrom="lg">
+        <Box h="calc(100dvh - 90px)">
+          <IncidentHistory activeId={incidentId} />
+        </Box>
+      </Drawer>
     </Group>
   );
 }

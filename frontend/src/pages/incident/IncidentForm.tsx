@@ -225,7 +225,7 @@ export function IncidentForm({ parentId, parentVersion, initialFeatures, busy, e
 
       <Paper withBorder p="md">
         <UnstyledButton onClick={form.toggle} aria-expanded={formOpen} w="100%">
-          <Group justify="space-between">
+          <Group justify="space-between" wrap="nowrap">
           <div>
             <Text fw={600}>Известные признаки</Text>
             <Text size="xs" c="dimmed">
