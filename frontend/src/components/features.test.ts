@@ -20,3 +20,14 @@ describe('IncidentFeatures на клиенте', () => {
     expect(compactFeatures({ weather: null, injuries: false, temperature_c: 0 })).toEqual({ injuries: false, temperature_c: 0 });
   });
 });
+
+describe('предзаполнение повторного анализа', () => {
+  it('переносит form и text, пропускает computed и external', async () => {
+    const { prefillFeatures } = await import('./features');
+    const r = prefillFeatures(
+      { state: 'TX', weather: 'ice', occurred_at: '2026-12-09T10:00:00Z', temperature_c: -3, is_daylight: false, junction: null },
+      { state: 'form', weather: 'text', occurred_at: 'computed', temperature_c: 'external', is_daylight: 'computed' },
+    );
+    expect(r).toEqual({ state: 'TX', weather: 'ice' });
+  });
+});

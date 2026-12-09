@@ -70,9 +70,9 @@ function MessageClassBody({ o }: { o: MessageClassOutput }) {
 
 function CarDamageBody({ o }: { o: CarDamageOutput }) {
   return (
-    <Group align="flex-start" wrap="nowrap">
+    <Group align="flex-start" wrap="wrap" gap="sm">
       <AuthImage fileId={o.file_id} w={140} h={105} radius="sm" fit="cover" alt="Фото автомобиля" />
-      <Stack gap="xs" flex={1}>
+      <Stack gap="xs" flex={1} miw={200}>
         <Group gap="xs">
           <Badge color={o.damage === 'normal' ? 'teal' : 'orange'}>{o.label}</Badge>
           <Text size="sm">{o.label_name}</Text>
@@ -118,7 +118,9 @@ function RecommendationBody({ o }: { o: RecommendationOutput }) {
             <Table.Tbody>
               {o.similar_cases.map((c) => (
                 <Table.Tr key={c.case_id}>
-                  <Table.Td ff="monospace">{c.case_id}</Table.Td>
+                  <Table.Td ff="monospace" style={{ whiteSpace: 'nowrap' }}>
+                    {c.case_id}
+                  </Table.Td>
                   <Table.Td>{c.summary}</Table.Td>
                   <Table.Td ta="right">{c.similarity.toFixed(2)}</Table.Td>
                 </Table.Tr>

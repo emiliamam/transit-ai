@@ -86,3 +86,45 @@ export function validateFeatures(f: IncidentFeatures): Record<string, string> {
   return e;
 }
 
+
+/**
+ * Предзаполнение формы повторного анализа из GET /incidents/{id} (api-contract §3).
+ * Берём то, что ввёл диспетчер (form) или извлекла LLM (text) — он может это проверить.
+ * Вычисленное (computed) и внешнее (external) не переносим: backend посчитает заново
+ * по уточнённым данным, иначе устаревшая погода «залипнет» как введённая вручную.
+ */
+export function prefillFeatures(
+  features: IncidentFeatures,
+  sources: Partial<Record<FeatureKey, string>>,
+): IncidentFeatures {
+  const out: IncidentFeatures = {};
+  for (const [k, v] of Object.entries(features) as [FeatureKey, unknown][]) {
+    const s = sources[k];
+    if (v != null && (s === 'form' || s === 'text')) (out as Record<string, unknown>)[k] = v;
+  }
+  return out;
+}
+
+export const FEATURE_LABELS: Record<FeatureKey, string> = {
+  occurred_at: 'Дата и время',
+  latitude: 'Широта',
+  longitude: 'Долгота',
+  state: 'Штат',
+  weather: 'Погода',
+  is_daylight: 'Светлое время суток',
+  ...(Object.fromEntries(Object.values(NUM).map((n) => [n.key, n.label])) as Record<string, string>),
+  ...(Object.fromEntries([...BOOL_ROAD, ...BOOL_CONSEQ]) as Record<string, string>),
+} as Record<FeatureKey, string>;
+
+/** Значение признака для показа человеку. */
+export function formatFeature(k: FeatureKey, v: unknown): string {
+  if (v == null) return '—';
+  if (typeof v === 'boolean') return v ? 'да' : 'нет';
+  if (k === 'weather') return WEATHER_LABELS[v as Weather] ?? String(v);
+  if (k === 'occurred_at') {
+    const d = new Date(String(v));
+    return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
+  }
+  const n = Object.values(NUM).find((x) => x.key === k);
+  return `${v}${n?.suffix ?? ''}`;
+}
