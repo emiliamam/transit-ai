@@ -28,7 +28,7 @@ function HealthBadge() {
   if (!data) return null;
   const mock = data.mock.llm || data.mock.ml;
   return (
-    <Group gap={6}>
+    <Group gap={6} wrap="nowrap">
       {mock && (
         <Tooltip label="Ответы фиктивные: включён mock-режим">
           <Badge color="orange" variant="filled">
@@ -37,12 +37,14 @@ function HealthBadge() {
         </Tooltip>
       )}
       <Tooltip label={`LLM: основная ${data.llm.primary ? '✓' : '✗'}, запасная ${data.llm.fallback ? '✓' : '✗'}`}>
-        <Badge color={data.llm.primary || data.llm.fallback ? 'teal' : 'red'} variant="light">
+        <Badge color={data.llm.primary || data.llm.fallback ? 'teal' : 'red'} variant="light" visibleFrom="sm">
           LLM
         </Badge>
       </Tooltip>
       <Tooltip label={`База знаний: ${data.kb.documents} документов, ${data.kb.chunks} фрагментов`}>
-        <Badge variant="light">KB {data.kb.documents}</Badge>
+        <Badge variant="light" visibleFrom="sm">
+          KB {data.kb.documents}
+        </Badge>
       </Tooltip>
     </Group>
   );
@@ -57,8 +59,8 @@ export function Layout() {
   return (
     <AppShell header={{ height: 56 }} navbar={{ width: 230, breakpoint: 'sm', collapsed: { mobile: !opened } }} padding="md">
       <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between">
-          <Group gap="xs">
+        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
+          <Group gap="xs" wrap="nowrap">
             <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
             <Text fw={800} size="lg" c="indigo">
               TransitAI
@@ -67,9 +69,9 @@ export function Layout() {
               ассистент диспетчера
             </Text>
           </Group>
-          <Group gap="md">
+          <Group gap="md" wrap="nowrap">
             <HealthBadge />
-            <Text size="sm" component="div">
+            <Text size="sm" component="div" visibleFrom="sm">
               {user?.full_name || user?.username}
               {user?.role === 'admin' && (
                 <Badge ml={6} size="xs" color="grape">
