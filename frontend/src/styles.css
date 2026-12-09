@@ -1,0 +1,13 @@
+html, body, #root { height: 100%; }
+.markdown { line-height: 1.55; word-wrap: break-word; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown h1, .markdown h2, .markdown h3 { margin: 0.8em 0 0.4em; line-height: 1.25; }
+.markdown h3 { font-size: 1.05rem; }
+.markdown h2 { font-size: 1.2rem; }
+.markdown p, .markdown ul, .markdown ol { margin: 0.4em 0; }
+.markdown blockquote { margin: 0.5em 0; padding: 0.2em 0.9em; border-left: 3px solid var(--mantine-color-indigo-3); color: var(--mantine-color-dimmed); }
+.markdown table { border-collapse: collapse; margin: 0.5em 0; }
+.markdown th, .markdown td { border: 1px solid var(--mantine-color-gray-3); padding: 4px 8px; }
+.markdown code { background: var(--mantine-color-gray-1); padding: 1px 4px; border-radius: 4px; font-size: 0.9em; }
+.leaflet-container { border-radius: var(--mantine-radius-md); }
